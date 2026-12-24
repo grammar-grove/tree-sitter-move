@@ -1,0 +1,29 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "move",
+      "camelcase": "Move",
+      "scope": "source.move",
+      "path": ".",
+      "file-types": ["move"],
+      "injection-regex": "^move$",
+      "highlights": ["queries/highlights.scm"],
+      "locals": ["queries/locals.scm"],
+      "tags": ["queries/tags.scm"]
+    }
+  ],
+  "metadata": {
+    "version": "1.0.1",
+    "license": "Apache-2.0 AND MIT",
+    "description": "Move grammar for tree-sitter, the Sui dialect",
+    "authors": [
+      {
+        "name": "The Move Contributors"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-move"
+    }
+  }
+}

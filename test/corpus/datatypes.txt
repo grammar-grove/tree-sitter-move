@@ -1,0 +1,118 @@
+=======
+Structs
+=======
+
+module a::b {
+    public struct S<phantom T: store> has key, store {
+        id: UID,
+        value: T,
+    }
+    public struct P(u64, bool) has copy, drop;
+    public native struct N<T>;
+}
+
+---
+
+(source_file
+  (newline)
+  (module_definition
+    (module_identity
+      (module_identifier)
+      (module_identifier))
+    (module_body
+      (newline)
+      (struct_definition
+        (struct_identifier)
+        (type_parameters
+          (type_parameter
+            (type_parameter_identifier)
+            (ability)))
+        (ability_decls
+          (ability)
+          (ability))
+        (datatype_fields
+          (named_fields
+            (newline)
+            (field_annotation
+              (field_identifier)
+              (apply_type
+                (module_access
+                  (identifier))))
+            (newline)
+            (field_annotation
+              (field_identifier)
+              (apply_type
+                (module_access
+                  (identifier))))
+            (newline))))
+      (newline)
+      (struct_definition
+        (struct_identifier)
+        (datatype_fields
+          (positional_fields
+            (primitive_type)
+            (primitive_type)))
+        (postfix_ability_decls
+          (ability)
+          (ability)))
+      (newline)
+      (native_struct_definition
+        (struct_identifier)
+        (type_parameters
+          (type_parameter
+            (type_parameter_identifier))))
+      (newline)))
+  (newline))
+
+================
+Enum with fields
+================
+
+module a::b {
+    public enum E<T> has drop {
+        Empty,
+        One(T),
+        Named { x: u64 },
+    }
+}
+
+---
+
+(source_file
+  (newline)
+  (module_definition
+    (module_identity
+      (module_identifier)
+      (module_identifier))
+    (module_body
+      (newline)
+      (enum_definition
+        (enum_identifier)
+        (type_parameters
+          (type_parameter
+            (type_parameter_identifier)))
+        (ability_decls
+          (ability))
+        (enum_variants
+          (newline)
+          (variant
+            (variant_identifier))
+          (newline)
+          (variant
+            (variant_identifier)
+            (datatype_fields
+              (positional_fields
+                (apply_type
+                  (module_access
+                    (identifier))))))
+          (newline)
+          (variant
+            (variant_identifier)
+            (datatype_fields
+              (named_fields
+                (field_annotation
+                  (field_identifier)
+                  (primitive_type)))))
+          (newline)))
+      (newline)))
+  (newline))

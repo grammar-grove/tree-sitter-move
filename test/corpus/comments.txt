@@ -1,0 +1,115 @@
+=============
+Block comment
+=============
+
+module a::b {
+    /* one * two ** / three **/
+    const A: u64 = /**/ 1 / /***/ 2;
+}
+
+---
+
+(source_file
+  (newline)
+  (module_definition
+    (module_identity
+      (module_identifier)
+      (module_identifier))
+    (module_body
+      (newline)
+      (block_comment)
+      (newline)
+      (constant
+        (constant_identifier)
+        (primitive_type)
+        (block_comment)
+        (binary_expression
+          (num_literal)
+          (binary_operator)
+          (block_comment)
+          (num_literal)))
+      (newline)))
+  (newline))
+
+====================
+Nested block comment
+====================
+
+module a::b {
+    /* outer /* inner */ still a comment */
+    const A: u64 = 1;
+    /*/ not closed by its own opener */
+}
+
+---
+
+(source_file
+  (newline)
+  (module_definition
+    (module_identity
+      (module_identifier)
+      (module_identifier))
+    (module_body
+      (newline)
+      (block_comment)
+      (newline)
+      (constant
+        (constant_identifier)
+        (primitive_type)
+        (num_literal))
+      (newline)
+      (block_comment)
+      (newline)))
+  (newline))
+
+=================================================
+Comment openers inside literals and line comments
+=================================================
+
+module a::b {
+    // /* not a block comment
+    const A: vector<u8> = b"/*";
+    const B: u64 = 1; // */
+}
+
+---
+
+(source_file
+  (newline)
+  (module_definition
+    (module_identity
+      (module_identifier)
+      (module_identifier))
+    (module_body
+      (newline)
+      (line_comment)
+      (newline)
+      (constant
+        (constant_identifier)
+        (apply_type
+          (module_access
+            (identifier)
+            (type_arguments
+              (primitive_type))))
+        (byte_string_literal))
+      (newline)
+      (constant
+        (constant_identifier)
+        (primitive_type)
+        (num_literal))
+      (line_comment)
+      (newline)))
+  (newline))
+
+==========================
+Unterminated block comment
+:error
+==========================
+
+module a::b {}
+/* outer /* inner */
+fun f() {}
+
+---
+
+

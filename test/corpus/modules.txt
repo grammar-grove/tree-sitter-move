@@ -1,0 +1,90 @@
+==========================
+Module with label and uses
+==========================
+
+module a::b;
+
+use std::vector;
+use sui::coin::{Self, Coin as C};
+use 0x2::{balance, sui::SUI};
+public use fun helper as C.help;
+friend a::c;
+
+---
+
+(source_file
+  (newline)
+  (module_definition
+    (module_identity
+      (module_identifier)
+      (module_identifier))
+    (module_body
+      (newline)
+      (newline)
+      (use_declaration
+        (use_module
+          (module_identity
+            (module_identifier)
+            (module_identifier))))
+      (newline)
+      (use_declaration
+        (use_module_members
+          (module_identity
+            (module_identifier)
+            (module_identifier))
+          (use_member
+            (identifier))
+          (use_member
+            (identifier)
+            (identifier))))
+      (newline)
+      (use_declaration
+        (use_module_members
+          (num_literal)
+          (use_member
+            (identifier))
+          (use_member
+            (identifier)
+            (identifier))))
+      (newline)
+      (use_declaration
+        (use_fun
+          (module_access
+            (identifier))
+          (module_access
+            (identifier))
+          (function_identifier)))
+      (newline)
+      (friend_declaration
+        (friend_access
+          (module_identity
+            (module_identifier)
+            (module_identifier))))))
+  (newline))
+
+================
+Module extension
+================
+
+extend module a::b {
+    public(package) fun added() {}
+}
+
+---
+
+(source_file
+  (newline)
+  (module_extension_definition
+    (module_definition
+      (module_identity
+        (module_identifier)
+        (module_identifier))
+      (module_body
+        (newline)
+        (function_definition
+          (modifier)
+          (function_identifier)
+          (function_parameters)
+          (block))
+        (newline))))
+  (newline))

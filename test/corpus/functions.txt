@@ -1,0 +1,172 @@
+=================================
+Modifiers, parameters and returns
+=================================
+
+module a::b {
+    public(package) entry fun f<T: drop>(mut x: u64, y: &mut T): (u64, bool) {
+        (x, true)
+    }
+    native fun g(v: &vector<u8>): u64;
+}
+
+---
+
+(source_file
+  (newline)
+  (module_definition
+    (module_identity
+      (module_identifier)
+      (module_identifier))
+    (module_body
+      (newline)
+      (function_definition
+        (modifier)
+        (modifier)
+        (function_identifier)
+        (type_parameters
+          (type_parameter
+            (type_parameter_identifier)
+            (ability)))
+        (function_parameters
+          (mut_function_parameter
+            (function_parameter
+              (variable_identifier)
+              (primitive_type)))
+          (function_parameter
+            (variable_identifier)
+            (ref_type
+              (mut_ref)
+              (apply_type
+                (module_access
+                  (identifier))))))
+        (ret_type
+          (tuple_type
+            (primitive_type)
+            (primitive_type)))
+        (block
+          (newline)
+          (expression_list
+            (name_expression
+              (module_access
+                (identifier)))
+            (bool_literal))
+          (newline)))
+      (newline)
+      (native_function_definition
+        (modifier)
+        (function_identifier)
+        (function_parameters
+          (function_parameter
+            (variable_identifier)
+            (ref_type
+              (imm_ref)
+              (apply_type
+                (module_access
+                  (identifier)
+                  (type_arguments
+                    (primitive_type)))))))
+        (ret_type
+          (primitive_type)))
+      (newline)))
+  (newline))
+
+================
+Macro and lambda
+================
+
+module a::b {
+    public macro fun each<$T>($v: &vector<$T>, $f: |&$T| -> u64) {
+        $f(&$v[0]);
+    }
+    fun g() {
+        each!<u64>(&vector[1], |x: &u64| *x);
+    }
+}
+
+---
+
+(source_file
+  (newline)
+  (module_definition
+    (module_identity
+      (module_identifier)
+      (module_identifier))
+    (module_body
+      (newline)
+      (macro_function_definition
+        (modifier)
+        (function_identifier)
+        (type_parameters
+          (type_parameter
+            (type_parameter_identifier)))
+        (function_parameters
+          (function_parameter
+            (variable_identifier)
+            (ref_type
+              (imm_ref)
+              (apply_type
+                (module_access
+                  (identifier)
+                  (type_arguments
+                    (apply_type
+                      (module_access
+                        (identifier))))))))
+          (function_parameter
+            (variable_identifier)
+            (function_type
+              (function_type_parameters
+                (ref_type
+                  (imm_ref)
+                  (apply_type
+                    (module_access
+                      (identifier)))))
+              (primitive_type))))
+        (block
+          (newline)
+          (block_item
+            (call_expression
+              (name_expression
+                (module_access
+                  (identifier)))
+              (arg_list
+                (borrow_expression
+                  (imm_ref)
+                  (index_expression
+                    (name_expression
+                      (module_access
+                        (identifier)))
+                    (num_literal))))))
+          (newline)))
+      (newline)
+      (function_definition
+        (function_identifier)
+        (function_parameters)
+        (block
+          (newline)
+          (block_item
+            (macro_call_expression
+              (macro_module_access
+                (module_access
+                  (identifier)))
+              (type_arguments
+                (primitive_type))
+              (arg_list
+                (borrow_expression
+                  (imm_ref)
+                  (vector_expression
+                    (num_literal)))
+                (lambda_expression
+                  (lambda_bindings
+                    (lambda_binding
+                      (bind_var
+                        (variable_identifier))
+                      (ref_type
+                        (imm_ref)
+                        (primitive_type))))
+                  (dereference_expression
+                    (name_expression
+                      (module_access
+                        (identifier))))))))
+          (newline)))
+      (newline)))
+  (newline))

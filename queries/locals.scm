@@ -3,9 +3,8 @@
 ;   body: (block) @scope
 ;   parameters: (function_parameters (function_parameter name: (variable_identifier) @definition.var)))
 
-(function_definition body: (block) @scope)
+(function_definition body: (block) @local.scope)
 
-(function_parameter name: (variable_identifier) @definition.var)
 (function_parameter name: (variable_identifier) @local.definition)
 
 (identifier) @local.reference
@@ -13,7 +12,7 @@
 
 ; Module and Struct Scope
 (module_definition
-  (module_body) @scope)
+  (module_body) @local.scope)
 
 ; (struct_definition
 ;   (struct_def_fields) @scope)
@@ -22,7 +21,7 @@
 ; (let_statement
 ;   binds: (bind_list
 ;            (bind_var (variable_identifier) @definition.var)
-;            (bind_unpack 
+;            (bind_unpack
 ;              (bind_field (field_identifier) @definition.var))))
 
 ; ; Type Parameters

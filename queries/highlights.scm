@@ -20,7 +20,7 @@
 (constant name: (constant_identifier)  @constant.name)
 (constant expr: (num_literal)  @constant.value)
 ((identifier) @constant.name
- (#match? @constant.name "^[A-Z][A-Z\\d_]+$'"))
+ (#match? @constant.name "^[A-Z][A-Z\\d_]+$"))
 
 ;; Function definitions
 (function_definition name: (function_identifier)  @function)

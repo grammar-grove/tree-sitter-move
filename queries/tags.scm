@@ -1,5 +1,10 @@
+(module_definition
+  module_identity: (module_identity
+    module: (module_identifier) @name)) @definition.module
+
+; Any other module path, as in `use` and `friend`. The definition above wins for a defined name.
 (module_identity
-  module: (module_identifier) @name) @definition.module
+  module: (module_identifier) @name) @reference.module
 
 (function_definition
   name: (function_identifier) @name) @definition.function

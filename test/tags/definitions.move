@@ -16,3 +16,18 @@ module a::m {
     //  ^ reference.call
     }
 }
+
+module a::imports {
+    //    ^ definition.module
+    use std::vector;
+    //       ^ reference.module
+    use std::option::Option;
+    //       ^ reference.module
+    friend a::peer;
+    //        ^ reference.module
+}
+
+address b {
+    module legacy {}
+    //     ^ definition.module
+}

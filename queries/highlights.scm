@@ -31,6 +31,9 @@
 ;; Module definitions
 (module_identity address: (module_identifier)  @namespace.module.address)
 (module_identity module: (module_identifier)  @namespace.module.name)
+(address_definition "address" @keyword)
+(address_definition address: (module_identifier)  @namespace.module.address)
+(address_definition address: (num_literal)  @namespace.module.address)
 ((identifier) @keyword
   (#eq? @keyword "extend")
   (#has-ancestor? module_extension_definition))

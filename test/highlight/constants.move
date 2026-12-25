@@ -6,3 +6,9 @@ module a::b {
     //  ^ constant.name
     }
 }
+
+address std {
+// <- keyword
+//      ^ namespace.module.address
+    module m {}
+}

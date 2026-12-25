@@ -21,10 +21,8 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 
 ## Known limitations
 
-- `address a { module m {} }` blocks, which only the legacy edition has, leave `ERROR` nodes.
-- `public const` and `public(package) const`, still an alpha feature of the compiler, do not parse.
-- Attributes with empty parentheses or brackets, such as `#[mode()]` and `#[]`, do not parse.
-- `spec` blocks are not part of the grammar.
+- `spec` blocks are not part of the grammar: the Sui compiler rejects them, and upstream removed them.
+- `script` blocks, which only the legacy edition has, are not part of the grammar.
 
 ## Develop
 

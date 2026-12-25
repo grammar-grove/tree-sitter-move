@@ -88,3 +88,43 @@ extend module a::b {
           (block))
         (newline))))
   (newline))
+
+=====================
+Legacy address blocks
+=====================
+
+address 0x2 {
+    module counter {
+        fun value(): u64 { 0 }
+    }
+    extend module counter {}
+}
+
+---
+
+(source_file
+  (newline)
+  (address_definition
+    (num_literal)
+    (newline)
+    (module_definition
+      (module_identity
+        (module_identifier))
+      (module_body
+        (newline)
+        (function_definition
+          (function_identifier)
+          (function_parameters)
+          (ret_type
+            (primitive_type))
+          (block
+            (num_literal)))
+        (newline)))
+    (newline)
+    (module_extension_definition
+      (module_definition
+        (module_identity
+          (module_identifier))
+        (module_body)))
+    (newline))
+  (newline))

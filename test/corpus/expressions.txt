@@ -308,3 +308,72 @@ module a::b {
           (newline)))
       (newline)))
   (newline))
+
+===============================
+Typed tuple pattern in a lambda
+===============================
+
+module a::b {
+    fun t() {
+        foo!(x, |_: u64, (_, X(), y): (&u64, X, &mut X)| ());
+    }
+}
+
+---
+
+(source_file
+  (newline)
+  (module_definition
+    (module_identity
+      (module_identifier)
+      (module_identifier))
+    (module_body
+      (newline)
+      (function_definition
+        (function_identifier)
+        (function_parameters)
+        (block
+          (newline)
+          (block_item
+            (macro_call_expression
+              (macro_module_access
+                (module_access
+                  (identifier)))
+              (arg_list
+                (name_expression
+                  (module_access
+                    (identifier)))
+                (lambda_expression
+                  (lambda_bindings
+                    (lambda_binding
+                      (bind_var
+                        (variable_identifier))
+                      (primitive_type))
+                    (lambda_binding
+                      (comma_bind_list
+                        (bind_var
+                          (variable_identifier))
+                        (bind_unpack
+                          (name_expression
+                            (module_access
+                              (identifier)))
+                          (bind_fields
+                            (bind_positional_fields)))
+                        (bind_var
+                          (variable_identifier)))
+                      (tuple_type
+                        (ref_type
+                          (imm_ref)
+                          (primitive_type))
+                        (apply_type
+                          (module_access
+                            (identifier)))
+                        (ref_type
+                          (mut_ref)
+                          (apply_type
+                            (module_access
+                              (identifier)))))))
+                  (unit_expression)))))
+          (newline)))
+      (newline)))
+  (newline))

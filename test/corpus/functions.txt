@@ -170,3 +170,37 @@ module a::b {
           (newline)))
       (newline)))
   (newline))
+
+===========================
+Attributes with empty lists
+===========================
+
+module a::b {
+    #[]
+    #[mode()]
+    fun f() {}
+}
+
+---
+
+(source_file
+  (newline)
+  (module_definition
+    (module_identity
+      (module_identifier)
+      (module_identifier))
+    (module_body
+      (newline)
+      (annotation)
+      (newline)
+      (annotation
+        (annotation_item
+          (annotation_list
+            (identifier))))
+      (newline)
+      (function_definition
+        (function_identifier)
+        (function_parameters)
+        (block))
+      (newline)))
+  (newline))

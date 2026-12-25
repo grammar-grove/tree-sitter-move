@@ -168,13 +168,47 @@
     }
   },
   {
+    "type": "address_definition",
+    "named": true,
+    "fields": {
+      "address": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "module_identifier",
+            "named": true
+          },
+          {
+            "type": "num_literal",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "module_definition",
+          "named": true
+        },
+        {
+          "type": "module_extension_definition",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "annotation",
     "named": true,
     "extra": true,
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "annotation_item",
@@ -2523,6 +2557,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "modifier",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -5781,7 +5825,7 @@
     "fields": {
       "address": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "module_identifier",
@@ -6497,6 +6541,10 @@
       "required": false,
       "types": [
         {
+          "type": "address_definition",
+          "named": true
+        },
+        {
           "type": "module_definition",
           "named": true
         },
@@ -6650,7 +6698,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "type_parameter",

@@ -56,7 +56,32 @@ module.exports = grammar({
   ],
 
   rules: {
-    source_file: ($) => repeat(choice($.module_extension_definition, $.module_definition)),
+    source_file: ($) => repeat(choice($.module_extension_definition, $.module_definition, $.address_definition)),
+
+    // Legacy edition: `address a { module m {} }`, where each module takes the block's address.
+    address_definition: ($) =>
+      seq(
+        "address",
+        field("address", choice($.num_literal, $._module_identifier)),
+        "{",
+        repeat(
+          choice(
+            alias($._address_module_definition, $.module_definition),
+            alias($._address_module_extension_definition, $.module_extension_definition),
+          ),
+        ),
+        "}",
+      ),
+    _address_module_extension_definition: ($) =>
+      seq("extend", field("module", alias($._address_module_definition, $.module_definition))),
+    _address_module_definition: ($) =>
+      seq(
+        "module",
+        field("module_identity", alias($._address_module_identity, $.module_identity)),
+        field("module_body", alias($._braced_module_body, $.module_body)),
+      ),
+    _address_module_identity: ($) => field("module", $._module_identifier),
+    _braced_module_body: ($) => seq("{", repeat($._module_item), "}"),
 
     // parse use declarations
     use_declaration: ($) =>
@@ -101,17 +126,14 @@ module.exports = grammar({
       return seq("module", field("module_identity", $.module_identity), field("module_body", $.module_body));
     },
     module_body: ($) => {
-      return seq(
-        choice(";", "{"),
-        repeat(
-          choice($.use_declaration, $.friend_declaration, $.constant, $._function_item, $._struct_item, $._enum_item),
-        ),
-        optional("}"),
-      );
+      return seq(choice(";", "{"), repeat($._module_item), optional("}"));
     },
 
+    _module_item: ($) =>
+      choice($.use_declaration, $.friend_declaration, $.constant, $._function_item, $._struct_item, $._enum_item),
+
     // Annotations
-    annotation: ($) => seq("#[", sepBy1(",", $.annotation_item), "]"),
+    annotation: ($) => seq("#[", sepBy(",", $.annotation_item), "]"),
 
     annotation_expr: ($) =>
       choice(
@@ -127,7 +149,7 @@ module.exports = grammar({
       seq(
         field("name", $.identifier),
         "(",
-        sepBy1(
+        sepBy(
           ",",
           choice(
             $._literal_value,
@@ -143,8 +165,11 @@ module.exports = grammar({
       choice(field("annotation_expr", $.annotation_expr), field("annotation_list", $.annotation_list)),
 
     // Constants
+    // `public const` and `public(package) const` are an alpha feature of the compiler.
+    _constant_visibility: ($) => seq("public", optional(seq("(", "package", ")"))),
     constant: ($) =>
       seq(
+        optional(alias($._constant_visibility, $.modifier)),
         "const",
         field("name", alias($.identifier, $.constant_identifier)),
         ":",
@@ -294,7 +319,7 @@ module.exports = grammar({
       ),
 
     // type parameter grammar
-    type_parameters: ($) => seq("<", sepBy1(",", $.type_parameter), ">"),
+    type_parameters: ($) => seq("<", sepBy(",", $.type_parameter), ">"),
     type_parameter: ($) =>
       seq(optional("$"), optional("phantom"), $._type_parameter_identifier, optional(seq(":", sepBy1("+", $.ability)))),
 
@@ -342,7 +367,7 @@ module.exports = grammar({
       seq(field("bindings", $.lambda_bindings), optional(seq("->", $._type)), field("expr", $._expression)),
     lambda_binding: ($) =>
       choice(
-        $.comma_bind_list,
+        seq($.comma_bind_list, optional(seq(":", field("ty", $._type)))),
         field("bind", $._bind),
         seq(field("bind", $._bind), optional(seq(":", field("ty", $._type)))),
       ),

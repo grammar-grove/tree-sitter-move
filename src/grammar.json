@@ -15,9 +15,158 @@
           {
             "type": "SYMBOL",
             "name": "module_definition"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "address_definition"
           }
         ]
       }
+    },
+    "address_definition": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "address"
+        },
+        {
+          "type": "FIELD",
+          "name": "address",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "num_literal"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_module_identifier"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_address_module_definition"
+                },
+                "named": true,
+                "value": "module_definition"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_address_module_extension_definition"
+                },
+                "named": true,
+                "value": "module_extension_definition"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        }
+      ]
+    },
+    "_address_module_extension_definition": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "extend"
+        },
+        {
+          "type": "FIELD",
+          "name": "module",
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_address_module_definition"
+            },
+            "named": true,
+            "value": "module_definition"
+          }
+        }
+      ]
+    },
+    "_address_module_definition": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "module"
+        },
+        {
+          "type": "FIELD",
+          "name": "module_identity",
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_address_module_identity"
+            },
+            "named": true,
+            "value": "module_identity"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "module_body",
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_braced_module_body"
+            },
+            "named": true,
+            "value": "module_body"
+          }
+        }
+      ]
+    },
+    "_address_module_identity": {
+      "type": "FIELD",
+      "name": "module",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_module_identifier"
+      }
+    },
+    "_braced_module_body": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_module_item"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        }
+      ]
     },
     "use_declaration": {
       "type": "SEQ",
@@ -630,33 +779,8 @@
         {
           "type": "REPEAT",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "use_declaration"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "friend_declaration"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "constant"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_function_item"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_struct_item"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_enum_item"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "_module_item"
           }
         },
         {
@@ -673,6 +797,35 @@
         }
       ]
     },
+    "_module_item": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "use_declaration"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "friend_declaration"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "constant"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_function_item"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_struct_item"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_enum_item"
+        }
+      ]
+    },
     "annotation": {
       "type": "SEQ",
       "members": [
@@ -684,21 +837,17 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "annotation_item"
-            },
-            {
               "type": "REPEAT",
               "content": {
                 "type": "SEQ",
                 "members": [
                   {
-                    "type": "STRING",
-                    "value": ","
-                  },
-                  {
                     "type": "SYMBOL",
                     "name": "annotation_item"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": ","
                   }
                 ]
               }
@@ -707,8 +856,8 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "STRING",
-                  "value": ","
+                  "type": "SYMBOL",
+                  "name": "annotation_item"
                 },
                 {
                   "type": "BLANK"
@@ -806,48 +955,10 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_literal_value"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "annotation_item"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "module_access"
-                },
-                {
-                  "type": "FIELD",
-                  "name": "local_const",
-                  "content": {
-                    "type": "SEQ",
-                    "members": [
-                      {
-                        "type": "STRING",
-                        "value": "::"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "module_access"
-                      }
-                    ]
-                  }
-                }
-              ]
-            },
-            {
               "type": "REPEAT",
               "content": {
                 "type": "SEQ",
                 "members": [
-                  {
-                    "type": "STRING",
-                    "value": ","
-                  },
                   {
                     "type": "CHOICE",
                     "members": [
@@ -881,6 +992,10 @@
                         }
                       }
                     ]
+                  },
+                  {
+                    "type": "STRING",
+                    "value": ","
                   }
                 ]
               }
@@ -889,8 +1004,38 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "STRING",
-                  "value": ","
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_literal_value"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "annotation_item"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "module_access"
+                    },
+                    {
+                      "type": "FIELD",
+                      "name": "local_const",
+                      "content": {
+                        "type": "SEQ",
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "::"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "module_access"
+                          }
+                        ]
+                      }
+                    }
+                  ]
                 },
                 {
                   "type": "BLANK"
@@ -926,9 +1071,60 @@
         }
       ]
     },
+    "_constant_visibility": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "public"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "("
+                },
+                {
+                  "type": "STRING",
+                  "value": "package"
+                },
+                {
+                  "type": "STRING",
+                  "value": ")"
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
     "constant": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_constant_visibility"
+              },
+              "named": true,
+              "value": "modifier"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
         {
           "type": "STRING",
           "value": "const"
@@ -2507,21 +2703,17 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "type_parameter"
-            },
-            {
               "type": "REPEAT",
               "content": {
                 "type": "SEQ",
                 "members": [
                   {
-                    "type": "STRING",
-                    "value": ","
-                  },
-                  {
                     "type": "SYMBOL",
                     "name": "type_parameter"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": ","
                   }
                 ]
               }
@@ -2530,8 +2722,8 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "STRING",
-                  "value": ","
+                  "type": "SYMBOL",
+                  "name": "type_parameter"
                 },
                 {
                   "type": "BLANK"
@@ -2994,8 +3186,38 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "comma_bind_list"
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "comma_bind_list"
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": ":"
+                    },
+                    {
+                      "type": "FIELD",
+                      "name": "ty",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_type"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "FIELD",

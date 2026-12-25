@@ -116,3 +116,74 @@ module a::b {
           (newline)))
       (newline)))
   (newline))
+
+===================
+Constant visibility
+===================
+
+module a::b {
+    public const A: u64 = 1;
+    public(package) const B: u64 = 2;
+    public fun a(): u64 { A }
+}
+
+---
+
+(source_file
+  (newline)
+  (module_definition
+    (module_identity
+      (module_identifier)
+      (module_identifier))
+    (module_body
+      (newline)
+      (constant
+        (modifier)
+        (constant_identifier)
+        (primitive_type)
+        (num_literal))
+      (newline)
+      (constant
+        (modifier)
+        (constant_identifier)
+        (primitive_type)
+        (num_literal))
+      (newline)
+      (function_definition
+        (modifier)
+        (function_identifier)
+        (function_parameters)
+        (ret_type
+          (primitive_type))
+        (block
+          (name_expression
+            (module_access
+              (identifier)))))
+      (newline)))
+  (newline))
+
+=====================
+Empty type parameters
+=====================
+
+module a::b {
+    public struct C<>()
+}
+
+---
+
+(source_file
+  (newline)
+  (module_definition
+    (module_identity
+      (module_identifier)
+      (module_identifier))
+    (module_body
+      (newline)
+      (struct_definition
+        (struct_identifier)
+        (type_parameters)
+        (datatype_fields
+          (positional_fields)))
+      (newline)))
+  (newline))

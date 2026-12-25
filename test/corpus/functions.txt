@@ -204,3 +204,41 @@ module a::b {
         (block))
       (newline)))
   (newline))
+
+===============================
+Attribute list of several names
+===============================
+
+module a::b {
+    #[mode(x, y, z)]
+    fun f() {}
+}
+
+---
+
+(source_file
+  (newline)
+  (module_definition
+    (module_identity
+      (module_identifier)
+      (module_identifier))
+    (module_body
+      (newline)
+      (annotation
+        (annotation_item
+          (annotation_list
+            (identifier)
+            (annotation_item
+              (annotation_expr
+                (identifier)))
+            (module_access
+              (identifier))
+            (module_access
+              (identifier)))))
+      (newline)
+      (function_definition
+        (function_identifier)
+        (function_parameters)
+        (block))
+      (newline)))
+  (newline))

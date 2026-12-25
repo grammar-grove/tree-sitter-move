@@ -133,7 +133,7 @@ module.exports = grammar({
       choice($.use_declaration, $.friend_declaration, $.constant, $._function_item, $._struct_item, $._enum_item),
 
     // Annotations
-    annotation: ($) => seq("#[", sepBy(",", $.annotation_item), "]"),
+    annotation: ($) => seq("#[", optional(sepBy1(",", $.annotation_item)), "]"),
 
     annotation_expr: ($) =>
       choice(
@@ -149,13 +149,16 @@ module.exports = grammar({
       seq(
         field("name", $.identifier),
         "(",
-        sepBy(
-          ",",
-          choice(
-            $._literal_value,
-            $.annotation_item,
-            $.module_access,
-            field("local_const", seq("::", $.module_access)),
+        // `optional(sepBy1)`, not `sepBy`: the latter changes how the `annotation_expr`/`module_access` conflict resolves.
+        optional(
+          sepBy1(
+            ",",
+            choice(
+              $._literal_value,
+              $.annotation_item,
+              $.module_access,
+              field("local_const", seq("::", $.module_access)),
+            ),
           ),
         ),
         ")",
